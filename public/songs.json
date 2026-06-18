@@ -1,0 +1,93 @@
+
+
+
+   [
+        {
+            "id": "1",
+            "title": "just a song",
+            "artist": "Anna Bolin",
+            "album": "future page",
+            "cover": "/covers/cover1.jpg",
+            "file": "/songs/song1.mp3",
+            "duration": 326,
+            "genre": "Pop",
+            "releaseDate": "2023-12-11"
+        },
+        {
+            "id": "2",
+            "title": "Future Nostalgia",
+            "artist": "Ariana Grande",
+            "album": "rabbit hole",
+            "cover": "/covers/cover2.jpg",
+            "file": "/songs/song2.mp3",
+            "duration": 251,
+            "genre": "Pop",
+            "releaseDate": "2015-07-22"
+        },
+        {
+            "id": "3",
+            "title": "playing with fire",
+            "artist": "Blackpink",
+            "album": "blackpink in your area",
+            "cover": "/covers/cover3.jpg",
+            "file": "/songs/song3.mp3",
+            "duration": 244,
+            "genre": "Pop",
+            "releaseDate": "2026-01-01"
+        },
+        {
+            "id": "4",
+            "title": "Swim",
+            "artist": "Becky G",
+            "album": "Spanish Water",
+            "cover": "/covers/cover4.jpg",
+            "file": "/songs/song4.mp3",
+            "duration": 218,
+            "genre": "Pop",
+            "releaseDate": "2018-11-21"
+        },
+        {
+            "id": "5",
+            "title": "Dancing ",
+            "artist": "Jennifer Lopez",
+            "album": "Mother",
+            "cover": "/covers/cover5.jpg",
+            "file": "/songs/song5.mp3",
+            "duration": 403,
+            "genre": "Pop",
+            "releaseDate": "2024-06-12"
+        },
+        {
+            "id": "6",
+            "title": "Hooligan",
+            "artist": "BTS",
+            "album": "Arirang",
+            "cover": "/covers/cover6.jpg",
+            "file": "/songs/song6.mp3",
+            "duration": 230,
+            "genre": "Pop",
+            "releaseDate": "2023-01-05"
+        },
+        {
+            "id": "7",
+            "title": "SOS",
+            "artist": "Rihanna",
+            "album": "Firework",
+            "cover": "/covers/cover7.jpg",
+            "file": "/songs/song7.mp3",
+            "duration": 423,
+            "genre": "Pop",
+            "releaseDate": "2020-08-30"
+        },
+        {
+            "id": "8",
+            "title": "Levitating",
+            "artist": "Dua Lipa",
+            "album": "radical optimism",
+            "cover": "/covers/cover8.jpg",
+            "file": "/songs/song8.mp3",
+            "duration": 234,
+            "genre": "Pop",
+            "releaseDate": "2022-05-24"
+        }
+    ]
