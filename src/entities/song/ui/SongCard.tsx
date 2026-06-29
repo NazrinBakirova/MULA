@@ -14,14 +14,14 @@ type SongCardProps = {
 export const SongCard = ({ song, queue, isSearchOpen }: SongCardProps) => {
   return (
     <div className="p-3">
-      <div className={ isSearchOpen ? `flex items-center justify-between p-4 rounded-lg bg-[#2c1d4b] hover:bg-[#3a275f]` : `flex flex-wrap w-50 h-70   border border-[#2c1d4b] rounded-lg bg-linear-to-b from-[#2c1d4b] to-[#a54fd0]  shadow-md p-5` }>
-        <div className={  `flex items-center gap-4 ${isSearchOpen ? `w-full` : `flex-col`}`}>
+      <div className={ isSearchOpen ? `flex items-center justify-between p-4 rounded-lg bg-[#2c1d4b] hover:bg-[#3a275f]` : `flex flex-wrap w-50 h-80   border border-[#2c1d4b] rounded-lg bg-linear-to-b from-[#2c1d4b] to-[#a54fd0]  shadow-md p-5` }>
+        <div className={  `flex items-center gap-4 ${isSearchOpen ? `w-full` : `flex-col `}`}>
            <FavoriteButton song={song} />
           <Link href={`en/song/${song.id}`}>
             <img
               src={song.cover}
               alt={song.title}
-              className={` object-cover ${isSearchOpen ? `w-14 h-14 rounded-lg ` : `rounded-2xl`}`}
+              className={` object-cover ${isSearchOpen ? `w-14 h-14 rounded-lg ` : `rounded-2xl `}`}
             />
           </Link>
           <div className={ isSearchOpen ? `flex justify-between w-[90%] items-center` : `flex flex-col`}>
