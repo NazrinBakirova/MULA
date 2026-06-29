@@ -1,0 +1,17 @@
+
+import { createContext, useContext } from "react";
+
+
+export const AudioContext = createContext<{
+ audioRef: React.RefObject<HTMLAudioElement | null> ;
+} | null>(null);
+
+export const useAudio = () => {
+    const context = useContext(AudioContext);
+
+    if (!context) {
+        throw new Error("useAudio must be used within an AudioProvider");
+    }
+
+    return context;
+}

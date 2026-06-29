@@ -1,9 +1,8 @@
 "use client"
 
-
 import { useSearchStore } from "@/src/features/search/model/store";
 import { House, LibraryBig, Search } from "lucide-react";
-import { useState } from "react";
+import Link from "next/link";
 
 
 export const Header = () => {
@@ -24,8 +23,11 @@ const toggleSearch = useSearchStore((state) => state.toggleSearch);
               </button>
               <div><LibraryBig size={27} /></div>
             </div>
+            <Link href="/en/favorites">
+  Favorites
+</Link>
          </div>
-        
+          
       </div>
        {isSearchOpen && (
           <div className = "py-5 ">
