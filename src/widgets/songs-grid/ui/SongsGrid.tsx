@@ -34,17 +34,24 @@ export const SongsGrid = () => {
       song.album.toLowerCase().includes(search)
     );
   });
-return (
+  return (
     <div className="flex justify-center items-center  py-20">
-        <div className={isSearchOpen ? `w-[75%] flex flex-col gap-2 ` : `w-full grid grid-cols-6 gap-4`}>
-          {filteredSongs?.map(
-            (song) => (
-              
-                <SongCard key={song.id} song={song} queue={filteredSongs} isSearchOpen={isSearchOpen}  />
-
-            ),
-          )}
-        </div>
+      <div
+        className={
+          isSearchOpen
+            ? `w-[75%] flex flex-col gap-2 `
+            : `w-full grid grid-cols-6 gap-4`
+        }
+      >
+        {filteredSongs?.map((song) => (
+          <SongCard
+            key={song.id}
+            song={song}
+            queue={filteredSongs}
+            isSearchOpen={isSearchOpen}
+          />
+        ))}
+      </div>
     </div>
   );
 };

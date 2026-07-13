@@ -3,7 +3,6 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
 type FavoritesState = {
-  useFavorite: any;
   favorites: Song[];
 
   addFavorite: (song: Song) => void;

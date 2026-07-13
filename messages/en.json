@@ -1,0 +1,29 @@
+{
+  "metadata": {
+    "title": "MULA",
+    "description": "Music Player"
+  },
+  "header": {
+    "favorites": "Favorites",
+    "searchPlaceholder": "Search songs..."
+  },
+  "favorites": {
+    "empty": "No favorites"
+  },
+  "playlist": {
+    "namePlaceholder": "playlist name",
+    "create": "Create Playlist",
+    "noSongs": "No songs",
+    "delete": "Delete",
+    "notFound": "Playlist not found",
+    "playAll": "Play All"
+  },
+  "song": {
+    "notFound": "Song not found",
+    "by": "By:",
+    "album": "Album:"
+  },
+  "player": {
+    "playAll": "Play All"
+  }
+}

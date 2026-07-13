@@ -10,16 +10,11 @@ interface Props {
 }
 
 export function PlayButton({ song, queue }: Props) {
-  const {
-    currentSong,
-    isPlaying,
-    play,
-    pause,
-    setSong,
-  } = usePlayerStore();
+  const { currentSong, isPlaying, play, pause, setSong } = usePlayerStore();
 
   return (
-    <button className ="cursor-pointer "
+    <button
+      className="cursor-pointer "
       onClick={() => {
         if (currentSong?.id === song.id) {
           isPlaying ? pause() : play();
@@ -28,11 +23,7 @@ export function PlayButton({ song, queue }: Props) {
         }
       }}
     >
-      {currentSong?.id === song.id && isPlaying ? (
-        <Pause  />
-      ) : (
-        <Play />
-      )}
+      {currentSong?.id === song.id && isPlaying ? <Pause /> : <Play />}
     </button>
   );
 }

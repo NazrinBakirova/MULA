@@ -27,7 +27,7 @@ type PlayerState = {
     prev: () => void;
 
     setVolume: (volume: number) => void;
-    
+    updateQueue: (queue: Song[]) => void;
 }
 
 
@@ -101,6 +101,13 @@ export const usePlayerStore = create<PlayerState>((set,get) => ({
                     currentIndex: prevIndex,
                     isPlaying: true,
                 });
-            }   
+            },
+      updateQueue: (queue) =>
+  set((state) => ({
+    queue,
+    currentIndex: queue.findIndex(
+      (song) => song.id === state.currentSong?.id
+    ),
+  }))
 
 })); 
