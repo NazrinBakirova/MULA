@@ -1,0 +1,37 @@
+{
+  "metadata": {
+    "title": "MULA",
+    "description": "Musiqi pleyeri"
+  },
+  "header": {
+    "favorites": "Sevimlilər",
+    "searchPlaceholder": "Mahnı axtar..."
+  },
+  "favorites": {
+    "empty": "Sevimli yoxdur"
+  },
+  "playlist": {
+    "namePlaceholder": "pleyliste adı",
+    "create": "Pleylist yarat",
+    "noSongs": "Mahnı yoxdur",
+    "delete": "Sil",
+    "notFound": "Pleylist tapılmadı",
+    "playAll": "Hamısını oxut",
+    "noPlaylists": "Pleylist yoxdur"
+  },
+  "song": {
+    "notFound": "Mahnı tapılmadı",
+    "by": "İfaçı:",
+    "album": "Albom:"
+  },
+  "player": {
+    "playAll": "Hamısını oxut"
+  },
+  
+  "common": {
+    "error": "Verilər yüklənərkən xəta baş verdi",
+    "loading": "Yüklənir...",
+    "noResults": "Nəticə tapılmadı",
+    "noSongs": "Mahnı yoxdur"
+  }
+}
