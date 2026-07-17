@@ -16,7 +16,8 @@
     "noSongs": "Mahnı yoxdur",
     "delete": "Sil",
     "notFound": "Pleylist tapılmadı",
-    "playAll": "Hamısını oxut"
+    "playAll": "Hamısını oxut",
+    "noPlaylists": "Pleylist yoxdur"
   },
   "song": {
     "notFound": "Mahnı tapılmadı",
@@ -25,5 +26,12 @@
   },
   "player": {
     "playAll": "Hamısını oxut"
+  },
+  
+  "common": {
+    "error": "Verilər yüklənərkən xəta baş verdi",
+    "loading": "Yüklənir...",
+    "noResults": "Nəticə tapılmadı",
+    "noSongs": "Mahnı yoxdur"
   }
 }

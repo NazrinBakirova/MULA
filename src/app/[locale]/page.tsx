@@ -1,6 +1,9 @@
 
 
-import { SongsGrid } from "@/src/widgets/songs-grid/ui/SongsGrid";
+import { SongsGrid } from "@/src/widgets/songs-grid";
+
+
+
 
 const MainPage = () => {
   return (

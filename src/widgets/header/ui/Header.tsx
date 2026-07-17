@@ -1,54 +1,58 @@
 "use client";
-import { LanguageSwitcher } from "@/src/features/lang-switcher/ui/LanguageSwitcher";
-import { useSearchStore } from "@/src/features/search/model/store";
-import { House, LibraryBig, Search } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
-import Link from "next/link";
+import { LanguageSwitcher } from "@/src/features/lang-switcher";
+import { usePathname } from "next/navigation";
 
+import { Heart, House, LibraryBig} from "lucide-react";
+import { useLocale} from "next-intl";
+import Link from "next/link";
+import { SearchComponent } from "@/src/features/search";
+import Image from "next/image";
 export const Header = () => {
-  const query = useSearchStore((state) => state.query);
-  const setQuery = useSearchStore((state) => state.setQuery);
-  const isSearchOpen = useSearchStore((state) => state.isSearchOpen);
-  const toggleSearch = useSearchStore((state) => state.toggleSearch);
-  const t = useTranslations("header");
   const locale = useLocale();
+  const pathname = usePathname();
+  const isSongsPage = pathname === `/${locale}`;
   return (
-    <div className="fixed top-0 left-0 w-full z-50">
-      <div className="bg-[#2c1d4b] fixed text-[#cfc9db] w-full h-15 flex justify-center items-center shadow-[0_0_30px_#2c1d4b] ">
-        <div className="flex w-[89%] justify-between items-center">
-          <h1 className="text-2xl font-bold flex items-center gap-2">
-            <img src="/logo.png" alt="Logo" className="h-9 w-9 rounded-full" />
-            MULA
-          </h1>
-          <div className="flex gap-5 text-purple-200">
-            <Link href={`/${locale}/`}>
-              <House size={27} />
-            </Link>
-            <button className="cursor-pointer" onClick={toggleSearch}>
-              <Search size={27} />
-            </button>
-            <Link href={`/${locale}/playlist`}>
-              <LibraryBig
-                size={27}
-                className="cursor-pointer hover:text-white transition"
-              />
-            </Link>
-          </div>
-          <Link href={`/${locale}/favorites`}>{t("favorites")}</Link>
-          <LanguageSwitcher />
-        </div>
+   <div className="fixed top-0 left-0 w-full z-50">
+  <div className="bg-[#2c1d4b] text-[#cfc9db] w-full h-16 flex justify-center items-center shadow-[0_0_30px_#2c1d4b]">
+    <div className="w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+
+      <h1 className="flex items-center gap-2 text-lg sm:text-xl lg:text-2xl font-bold">
+        <Image
+          src="/logo.png"
+          alt="Logo"
+          width={32}
+          height={32}
+          className="w-8 h-8 sm:w-9 sm:h-9 rounded-full"
+        />
+        <span>MULA</span>
+      </h1>
+
+      <div className="flex items-center gap-3 sm:gap-5 text-purple-200">
+        <Link href={`/${locale}`}>
+          <House className="w-5 h-5 sm:w-7 sm:h-7" />
+        </Link>
+
+        
+
+        <Link href={`/${locale}/playlist`}>
+          <LibraryBig className="w-5 h-5 sm:w-7 sm:h-7 hover:text-white transition" />
+        </Link>
+          
+         {isSongsPage && (isSongsPage && (
+          <SearchComponent />
+         ))}
       </div>
-      {isSearchOpen && (
-        <div className="py-5 ">
-          <input
-            type="text"
-            value={query}
-            placeholder={t("searchPlaceholder")}
-            onChange={(e) => setQuery(e.target.value)}
-            className="fixed text-white top-16 left-1/2 transform -translate-x-1/2 w-[50%] p-2 rounded-md border-2 border-[#351144] focus:outline-none bg-[#8c3caf9b]"
-          />
-        </div>
-      )}
+
+      <Link
+        href={`/${locale}/favorites`}
+        className="w-5 h-5 sm:w-7 sm:h-7 text-sm lg:text-base hover:text-white"
+      >
+         <Heart />
+      </Link>
+
+      <LanguageSwitcher />
     </div>
+  </div>
+</div>
   );
 };

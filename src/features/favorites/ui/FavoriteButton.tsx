@@ -1,7 +1,7 @@
 "use client";
 
 import { Song } from "@/src/entities/song/model/types";
-import { useFavoritesStore } from "@/src/features/favorites/model/store";
+import { useFavoritesStore } from "@/src/features/favorites";
 import { Heart } from "lucide-react";
 
 type Props = {

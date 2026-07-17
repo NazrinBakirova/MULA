@@ -1,7 +1,7 @@
 "use client";
 
 import { Play, Pause } from "lucide-react";
-import { usePlayerStore } from "@/src/features/bottom-player/model/store";
+import { usePlayerStore } from "@/src/features/bottom-player";
 import { Song } from "@/src/entities/song/model/types";
 
 interface Props {
@@ -17,7 +17,11 @@ export function PlayButton({ song, queue }: Props) {
       className="cursor-pointer "
       onClick={() => {
         if (currentSong?.id === song.id) {
-          isPlaying ? pause() : play();
+         if (isPlaying) {
+            pause();
+          } else {
+            play();
+          }
         } else {
           setSong(song, queue);
         }

@@ -3,7 +3,7 @@
 export interface Song {
     locale?: string;
     file: string;
-    cover: string | Blob | undefined;
+    cover: string;
     id: string;
     title: string;
     artist: string;

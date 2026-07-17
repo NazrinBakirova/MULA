@@ -1,9 +1,10 @@
 "use client";
 
-import { usePlaylistStore } from "@/src/features/playlist/model/store";
+import { usePlaylistStore } from "@/src/features/playlist";
+import { Trash2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
-
+import Image from "next/image";
 import { useState } from "react";
 
 export default function PlaylistPage() {
@@ -16,6 +17,7 @@ export default function PlaylistPage() {
   const playlists = usePlaylistStore((state) => state.playlists);
   const createPlaylist = usePlaylistStore((state) => state.createPlaylist);
   const deletePlaylist = usePlaylistStore((state) => state.deletePlaylist);
+
   return (
     <div className="flex flex-col items-center pt-20 min-h-screen ">
       <input
@@ -36,13 +38,21 @@ export default function PlaylistPage() {
       >
         {t("create")}
       </button>
+      {playlists.length === 0 ? (
+    <div className="py-16 text-center">
+      <h2 className="text-2xl font-semibold text-[#1d032a]">
+        {t("noPlaylists")}
+      </h2>
+    </div>
+  ) : (
       <div className="mt-6 flex flex-col gap-3">
+        
         {playlists.map((playlist) => (
           <div
             key={playlist.id}
             className="bg-[#2c1d4b] rounded-lg p-4 mb-5 text-white"
           >
-            <div className="flex justify-between items-center">
+            <div className="flex justify-between items-center pb-3.5">
               <Link href={`/${locale}/playlist/${playlist.id}`}>
                 <h2 className="text-xl font-bold hover:underline cursor-pointer">
                   {playlist.title}
@@ -63,9 +73,11 @@ export default function PlaylistPage() {
               <div className="flex flex-col gap-2">
                 {playlist.songs.map((song) => (
                   <div key={song.id} className="flex items-center gap-3">
-                    <img
+                    <Image
                       src={song.cover}
                       alt={song.title}
+                      width={40}
+                      height={40}
                       className="w-12 h-12 rounded"
                     />
 
@@ -77,8 +89,9 @@ export default function PlaylistPage() {
                       onClick={() =>
                         removeSongFromPlaylist(playlist.id, song.id)
                       }
+                      className="ml-auto text-red-500"
                     >
-                       {t("delete")}
+                        <Trash2 />
                     </button>
                   </div>
                 ))}
@@ -87,6 +100,7 @@ export default function PlaylistPage() {
           </div>
         ))}
       </div>
+  )}
     </div>
   );
 }

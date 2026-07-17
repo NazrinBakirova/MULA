@@ -16,7 +16,8 @@
     "noSongs": "No songs",
     "delete": "Delete",
     "notFound": "Playlist not found",
-    "playAll": "Play All"
+    "playAll": "Play All",
+     "noPlaylists": "No playlists"
   },
   "song": {
     "notFound": "Song not found",
@@ -25,5 +26,11 @@
   },
   "player": {
     "playAll": "Play All"
+  },
+   "common": {
+    "error": "Error loading data",
+    "loading": "Loading...",
+    "noResults": "No results found",
+    "noSongs": "No songs available"
   }
 }

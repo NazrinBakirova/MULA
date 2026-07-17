@@ -4,7 +4,7 @@ import { persist } from "zustand/middleware";
 
 type FavoritesState = {
   favorites: Song[];
-
+   isLoading: boolean;
   addFavorite: (song: Song) => void;
   removeFavorite: (id: string) => void;
   toggleFavorite: (song: Song) => void;
@@ -20,13 +20,14 @@ export const useFavoritesStore = create<FavoritesState>()(
         set((state) => ({
           favorites: [...state.favorites, song],
         })),
-
+       isLoading: false,
       removeFavorite: (id) =>
         set((state) => ({
           favorites: state.favorites.filter(
             (song) => song.id !== id
           ),
         })),
+        
 
       toggleFavorite: (song) => {
         const exists = get().favorites.some(

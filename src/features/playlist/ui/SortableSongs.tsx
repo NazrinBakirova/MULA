@@ -3,11 +3,12 @@
 import { Song } from "@/src/entities/song/model/types";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { usePlaylistStore } from "../store";
+import { usePlaylistStore } from "@/src/features/playlist";
 import { Trash2 } from "lucide-react";
-import { FavoriteButton } from "@/src/features/favorites/ui/FavoriteButton";
-import { PlayButton } from "@/src/features/player/ui/PlayButton";
+import { FavoriteButton } from "@/src/features/favorites";
+import { PlayButton } from "@/src/features/player";
 import { GripVertical } from "lucide-react";
+import Image from "next/image";
 type SortableSongsProps = {
   song: Song;
   playlistId: string;
@@ -35,7 +36,8 @@ export const SortableSongs = ({
       style={style}
       className="flex items-center justify-between bg-[#2c1d4b] rounded-lg p-3"
     >
-      <div
+      <div className="flex items-center gap-3">
+        <div
         {...attributes}
         {...listeners}
         className="cursor-grab active:cursor-grabbing "
@@ -43,9 +45,11 @@ export const SortableSongs = ({
         <GripVertical />
       </div>
       <div className="flex items-center gap-3">
-        <img
+        <Image
           src={song.cover}
           alt={song.title}
+          width={56}
+          height={56}
           className="w-14 h-14 rounded-lg"
         />
 
@@ -54,6 +58,8 @@ export const SortableSongs = ({
           <p className="text-gray-300">{song.artist}</p>
         </div>
       </div>
+      </div>
+      
 
       <div className="flex items-center gap-3">
         <PlayButton song={song} queue={queue} />
